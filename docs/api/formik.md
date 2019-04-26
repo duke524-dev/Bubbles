@@ -81,16 +81,12 @@ the `errors` objects shape.
 `onBlur` event handler. Useful for when you need to track whether an input has
 been `touched` or not. This should be passed to `<input onBlur={handleBlur} ... />`
 
-DOM-only. Use `setFieldTouched` in React Native.
-
 #### `handleChange: (e: React.ChangeEvent<any>) => void`
 
 General input change event handler. This will update the `values[key]` where
 `key` is the event-emitting input's `name` attribute. If the `name` attribute is
 not present, `handleChange` will look for an input's `id` attribute. Note:
 "input" here means all HTML inputs.
-
-DOM-only. Use `setFieldValue` in React Native.
 
 #### `handleReset: () => void`
 
@@ -133,9 +129,9 @@ Set the error message of a field imperatively. `field` should match the key of
 Set the touched state of a field imperatively. `field` should match the key of
 `touched` you wish to update. Useful for creating custom input blur handlers. Calling this method will trigger validation to run if `validateOnBlur` is set to `true` (which it is by default). `isTouched` defaults to `true` if not specified. You can also explicitly prevent/skip validation by passing a third argument as `false`.
 
-#### `submitForm: () => void`
+#### `submitForm: () => Promise`
 
-Trigger a form submission.
+Trigger a form submission. The promise will be rejected if form is invalid. 
 
 #### `submitCount: number`
 
