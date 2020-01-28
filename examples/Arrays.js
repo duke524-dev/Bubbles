@@ -10,15 +10,17 @@ const initialValues = {
     },
   ],
 };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 const SignIn = () => (
   <div>
     <h1>Invite friends</h1>
     <Formik
       initialValues={initialValues}
-      onSubmit={values => {
-        setTimeout(() => {
-          alert(JSON.stringify(values, null, 2));
-        }, 500);
+      onSubmit={async values => {
+        await sleep(500);
+        alert(JSON.stringify(values, null, 2));
       }}
       render={({ values }) => (
         <Form>

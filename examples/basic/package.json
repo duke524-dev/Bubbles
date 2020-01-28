@@ -1,5 +1,5 @@
 {
-  "name": "formik-basic-example",
+  "name": "formik-example-basic",
   "version": "0.1.0",
   "description": "This example demonstrates how to use Formik in it's most basic way",
   "main": "index.js",
